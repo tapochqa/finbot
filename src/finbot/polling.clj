@@ -2,7 +2,9 @@
   (:require 
     [tg-bot-api.telegram :as telegram]
     [finbot.handling :as handling]
-    [cheshire.core :as json]))
+    [cheshire.core :as json]
+
+    [clojure.stacktrace :as stacktrace]))
 
 
 (defn save-offset [offset-file offset]
@@ -23,7 +25,7 @@
   `(try
      ~@body
      (catch Throwable e#
-       (println (ex-message e#)))))
+       (stacktrace/print-stack-trace e#))))
 
 
 (defn run-polling

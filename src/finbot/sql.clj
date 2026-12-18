@@ -83,7 +83,7 @@
   
   (let [category
         (get-category ds params)]
-  
+
     (jdbc/execute! ds 
              ["INSERT INTO `telegram`.`finbot`
                (`chat_id`,
@@ -100,7 +100,7 @@
                 {:salt (:salt config)}
                 chat-id)
               message-id
-              timestamp
+              (time/adjust-timestamp timestamp)
               agent
               amount
               true

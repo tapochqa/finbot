@@ -58,6 +58,11 @@
       (subs 0 4)))
 
 
+(defn adjust-timestamp
+  [timestamp]
+  (- timestamp 0))
+
+
 
 (comment
   (which-year (System/currentTimeMillis))

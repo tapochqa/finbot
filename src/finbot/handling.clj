@@ -66,7 +66,10 @@
   [ds config message {:keys [amount agent category timestamp sign] :or {sign "<"}}]
   (let [polarity (case sign 
                    "<" - 
-                   ">" +)]
+                   ">" +)
+  
+        timestamp
+        (time/adjust-timestamp timestamp)]
     (telegram/send-message
               config
               (-> message :chat :id)
